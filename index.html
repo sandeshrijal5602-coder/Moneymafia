@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>MoneyMafia — Professional Forex Signals & Courses</title>
+<style>
+:root{
+  --bg:#0f1724; --card:#0b1220; --muted:#94a3b8; --accent:#00c2a8; --glass: rgba(255,255,255,0.03);
+  --maxw:1100px;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#081025 0%,#071223 100%);color:#e6eef6;line-height:1.45}
+.container{max-width:var(--maxw);margin:32px auto;padding:24px}
+.header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo .mark{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#1dd3bf);display:flex;align-items:center;justify-content:center;font-weight:700;color:#012;box-shadow:0 6px 18px rgba(0,194,168,0.12)}
+nav a{color:var(--muted);margin-left:18px;text-decoration:none;font-weight:600}
+.hero{display:flex;gap:24px;align-items:center;margin-top:28px}
+.hero-left{flex:1}
+.kicker{color:var(--accent);font-weight:700}
+.h1{font-size:28px;margin:10px 0}
+.lead{color:var(--muted);max-width:640px}
+.cta{margin-top:18px}
+.btn{background:var(--accent);color:#022;padding:12px 18px;border-radius:10px;border:0;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+.panel{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border-radius:12px;padding:18px;box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+.card{background:var(--card);padding:16px;border-radius:12px}
+.signals .card h4{margin:6px 0 4px}
+.small{color:var(--muted);font-size:13px}
+.list{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.signal-row{display:flex;align-items:center;justify-content:space-between;padding:10px;border-radius:10px;background:var(--glass);border:1px solid rgba(255,255,255,0.02)}
+.pill{padding:6px 10px;border-radius:999px;font-weight:700}
+.buy{background:linear-gradient(90deg,#052  ,#007b49);color:#bfffe8}
+.sell{background:linear-gradient(90deg,#420000,#8b0000);color:#ffd6d6}
+.neutral{background:linear-gradient(90deg,#333,#444);color:#ddd}
+.blogs .post{display:flex;gap:12px;align-items:flex-start;border-radius:10px;padding:12px;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent)}
+.blogs img{width:96px;height:64px;border-radius:8px;object-fit:cover}
+.journal textarea{width:100%;min-height:120px;background:transparent;border:1px dashed rgba(255,255,255,0.05);padding:12px;border-radius:8px;color:inherit}
+.courses .course{display:flex;gap:12px;align-items:center}
+.footer{margin:36px 0 80px;color:var(--muted);text-align:center}
+.input,textarea,select{background:transparent;color:inherit;border:1px solid rgba(255,255,255,0.04);padding:10px;border-radius:8px;width:100%}
+.topbar{display:flex;gap:12px;align-items:center}
+@media (max-width:900px){
+  #menuToggle{display:block}
+  nav{display:none}
+  nav.open{display:block;flex-direction:column;gap:8px;background:var(--card);padding:12px;border-radius:8px;position:absolute;top:70px;right:20px;width:200px;box-shadow:0 6px 18px rgba(0,0,0,0.5)}
+
+  .grid{grid-template-columns:1fr}
+  .hero{flex-direction:column}
+  nav{display:none}
+}
+.notice{background:#05263a;padding:12px;border-radius:10px;color:#bfeaf8;font-weight:700}
+.small-muted{color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="header">
+    <div class="logo">
+      <div class="mark">FX</div>
+      <div>
+        <div style="font-weight:800">MoneyMafia</div>
+        <div style="font-size:12px;color:var(--muted)">Signals · Journal · Courses</div>
+      </div>
+    </div>
+    <button id="menuToggle" class="btn ghost" style="display:none;padding:8px 12px">☰</button>
+    <nav id="mainNav">
+      <a href="#signals">Signals</a>
+      <a href="#blog">Blog</a>
+      <a href="#journal">Journal</a>
+      <a href="#courses">Courses</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="topbar">
+      <button class="btn ghost" id="signinBtn">Sign in</button>
+      <button class="btn" id="subscribeMain">Subscribe</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-left">
+      <div class="kicker">PRO TRADING · DAILY SIGNALS</div>
+      <h1 class="h1">Actionable Forex Signals. Clear trade plans. Trade with confidence.</h1>
+      <p class="lead">Real-time signals, in-depth trade journals, step-by-step courses and a members-only signal feed. Designed for both beginners and pros.</p>
+      <div class="cta">
+        <button class="btn" onclick="goTo('signals')">View Today's Signals</button>
+        <button class="btn ghost" onclick="goTo('courses')">Explore Courses</button>
+      </div>
+      <div style="margin-top:14px" class="small-muted">Live server demo — no real funds, demo signals only.</div>
+    </div>
+    <div style="width:420px">
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div class="small" style="font-weight:700">Account</div>
+            <div style="font-size:18px;font-weight:800">Demo · Free Preview</div>
+          </div>
+          <div style="text-align:right">
+            <div class="small">Win Rate</div>
+            <div style="font-weight:800">72%</div>
+          </div>
+        </div>
+
+        <div style="margin-top:14px" class="signals">
+          <h4 class="small" style="margin:0">Today's Signals</h4>
+          <div class="list" id="signalsList">
+            <!-- signals injected by JS -->
+          </div>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <button class="btn" onclick="refreshSignals()">Refresh</button>
+            <button class="btn ghost" onclick="toggleSubscribe()">Subscribe</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:12px" class="panel small muted">
+        <div class="small">Next webinar:</div>
+        <div style="font-weight:700">Price Action Masterclass — Aug 25, 2025</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="signals" style="margin-top:28px">
+    <div class="grid">
+      <div class="card">
+        <h3 style="margin:0">Signal Feed</h3>
+        <div class="small" style="margin-top:6px">Real-time signal stream with entry/stop/target and rationale.</div>
+        <div style="margin-top:12px" id="signalFeed">
+          <!-- feed -->
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0">Trade Journal</h3>
+        <div class="small" style="margin-top:6px">Record trades, review outcomes, attach screenshots.</div>
+        <div class="list" style="margin-top:12px">
+          <div class="small-muted">No trades yet — start your first entry below.</div>
+        </div>
+        <div style="margin-top:12px">
+          <textarea id="tradeNotes" placeholder="Describe your trade idea..."></textarea>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button class="btn" onclick="saveJournal()">Save Entry</button>
+            <button class="btn ghost" onclick="clearJournal()">Clear</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0">Performance Snapshot</h3>
+        <div class="small" style="margin-top:6px">Track monthly returns, risk, and win-rate.</div>
+        <div style="margin-top:12px">
+          <div class="notice">Demo performance — not live trading</div>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <div style="flex:1" class="panel small">
+              <div style="font-weight:800">+8.2%</div>
+              <div class="small">Monthly return</div>
+            </div>
+            <div style="flex:1" class="panel small">
+              <div style="font-weight:800">2.1:1</div>
+              <div class="small">Avg RR</div>
+            </div>
+            <div style="flex:1" class="panel small">
+              <div style="font-weight:800">72%</div>
+              <div class="small">Win rate</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="blog" style="margin-top:28px">
+    <div class="panel">
+      <h3 style="margin:0">Latest Blog Posts</h3>
+      <div class="blogs" style="margin-top:12px" id="blogList">
+        <!-- posts rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <section id="journal" style="margin-top:18px">
+    <div class="panel journal">
+      <h3>Online Journal</h3>
+      <div class="small">Private notes for self-reflection and trade review.</div>
+      <textarea id="journalText" placeholder="Write your journal entry..."></textarea>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button class="btn" onclick="saveJournalText()">Save Journal</button>
+        <button class="btn ghost" onclick="clearJournalText()">Clear</button>
+      </div>
+      <div id="journalList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="courses" style="margin-top:18px">
+    <div class="panel courses">
+      <h3>Courses</h3>
+      <div class="small">Publish video courses and downloadable PDFs.</div>
+      <div style="margin-top:12px">
+        <div class="course panel" style="align-items:flex-start">
+          <div style="flex:0 0 120px">
+            <div style="width:120px;height:72px;border-radius:8px;background:linear-gradient(135deg,#052 60%,#007b49)"></div>
+          </div>
+          <div style="flex:1">
+            <div style="font-weight:800">Foundation to Price Action — Course</div>
+            <div class="small" style="margin-top:6px">10 modules · 2.5 hours · Lifetime access</div>
+            <div style="margin-top:8px;display:flex;gap:8px">
+              <button class="btn" onclick="enrollDemo()">Enroll (Demo)</button>
+              <button class="btn ghost" onclick="previewCourse()">Preview</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="margin-top:18px">
+    <div class="panel">
+      <h3>Contact & Subscribe</h3>
+      <div style="display:grid;grid-template-columns:1fr 320px;gap:12px;margin-top:12px">
+        <div>
+          <p class="small-muted">Questions about courses, signals or partnership?</p>
+          <div style="display:grid;gap:8px">
+            <input id="name" class="input" placeholder="Your name" />
+            <input id="email" class="input" placeholder="Email address" />
+            <textarea id="message" class="input" placeholder="Message"></textarea>
+            <button class="btn" onclick="submitContact()">Send Message</button>
+          </div>
+        </div>
+        <div class="panel">
+          <div style="font-weight:800">Subscribe to Signals</div>
+          <div class="small" style="margin-top:6px">Get daily signals via email (demo).</div>
+          <input id="subEmail" class="input" placeholder="Email address" />
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button class="btn" onclick="subscribeDemo()">Subscribe</button>
+            <button class="btn ghost" onclick="exportDemo()">Export CSV</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div>© MoneyMafia — Demo site. Built for preview and CodePen export.</div>
+  </footer>
+</div>
+
+<script>
+// Demo data & simple local storage features for interactivity
+const sampleSignals = [
+  {pair:'EUR/USD',type:'BUY',entry:'1.0850',stop:'1.0800',target:'1.0950',note:'Bullish pin on H4'},
+  {pair:'GBP/JPY',type:'SELL',entry:'192.40',stop:'193.50',target:'190.00',note:'Rejection at resistance'},
+  {pair:'USD/JPY',type:'BUY',entry:'138.10',stop:'137.40',target:'139.50',note:'Upside continuation'},
+];
+
+function renderSignals(){
+  const el = document.getElementById('signalsList');
+  el.innerHTML = '';
+  sampleSignals.forEach(s=>{
+    const div = document.createElement('div');
+    div.className='signal-row';
+    div.innerHTML = `
+      <div>
+        <div style="font-weight:800">${s.pair} <span class="small" style="font-weight:600;color:var(--muted)">· ${s.note}</span></div>
+        <div class="small-muted">Entry ${s.entry} · Stop ${s.stop} · Target ${s.target}</div>
+      </div>
+      <div style="text-align:right">
+        <div class="pill ${s.type==='BUY'?'buy':s.type==='SELL'?'sell':'neutral'}">${s.type}</div>
+        <div style="margin-top:8px"><button class="btn ghost" onclick="copySignal('${s.pair}')">Copy</button></div>
+      </div>`;
+    el.appendChild(div);
+  });
+  // also populate feed
+  const feed = document.getElementById('signalFeed');
+  feed.innerHTML = sampleSignals.map(s=>`<div style="padding:8px;border-radius:8px;margin-top:8px;background:rgba(255,255,255,0.02)"><strong>${s.pair}</strong> — ${s.type} — Entry ${s.entry} · Stop ${s.stop} · Target ${s.target}</div>`).join('');
+}
+
+function refreshSignals(){ // demo refresh — rotates array
+  sampleSignals.push(sampleSignals.shift());
+  renderSignals();
+}
+
+function copySignal(pair){
+  const s = sampleSignals.find(x=>x.pair===pair);
+  const txt = `${s.pair} ${s.type} Entry:${s.entry} Stop:${s.stop} Target:${s.target}`;
+  navigator.clipboard?.writeText(txt).then(()=>alert('Signal copied to clipboard (demo).'));
+}
+
+renderSignals();
+
+// Blog demo
+const demoPosts = [
+  {title:'Market structure: How to read swings','excerpt':'A concise guide to identifying structure and riding trends.'},
+  {title:'Managing risk with position sizing','excerpt':'Simple risk rules that protect capital and keep you in the game.'}
+];
+function renderBlog(){
+  const el = document.getElementById('blogList');
+  el.innerHTML = demoPosts.map(p=>`<div class="post" style="margin-top:8px"><img src="https://picsum.photos/160/100?random=${Math.random()}" alt=""><div><strong>${p.title}</strong><div class="small" style="margin-top:6px">${p.excerpt}</div><div style="margin-top:8px"><button class="btn ghost" onclick="openPost('${p.title.replace(/'/g,"\\'")}')">Read</button></div></div></div>`).join('');
+}
+function openPost(title){ alert('Open post (demo): '+title); }
+renderBlog();
+
+// Journal storage
+function saveJournal(){
+  const notes = document.getElementById('tradeNotes').value.trim();
+  if(!notes) return alert('Write something first.');
+  const arr = JSON.parse(localStorage.getItem('trade_journal')||'[]');
+  arr.unshift({time:new Date().toISOString(),text:notes});
+  localStorage.setItem('trade_journal',JSON.stringify(arr));
+  document.getElementById('tradeNotes').value='';
+  alert('Entry saved to local demo journal.');
+}
+
+function saveJournalText(){
+  const t = document.getElementById('journalText').value.trim();
+  if(!t) return alert('Write something first.');
+  const arr = JSON.parse(localStorage.getItem('journal')||'[]');
+  arr.unshift({time:new Date().toISOString(),text:t});
+  localStorage.setItem('journal',JSON.stringify(arr));
+  document.getElementById('journalText').value='';
+  renderJournal();
+}
+
+function renderJournal(){
+  const list = JSON.parse(localStorage.getItem('journal')||'[]');
+  const el = document.getElementById('journalList');
+  if(!list.length){ el.innerHTML='<div class="small-muted">No journal entries yet.</div>'; return; }
+  el.innerHTML = list.map(e=>`<div class="panel" style="margin-top:8px"><div class="small" style="color:var(--muted)">${new Date(e.time).toLocaleString()}</div><div style="margin-top:6px">${e.text.replace(/\n/g,'<br>')}</div></div>`).join('');
+}
+renderJournal();
+
+function clearJournal(){ document.getElementById('tradeNotes').value=''; }
+function clearJournalText(){ document.getElementById('journalText').value=''; }
+
+// Contact & subscription demo
+function submitContact(){
+  const n=document.getElementById('name').value, e=document.getElementById('email').value, m=document.getElementById('message').value;
+  if(!e||!m) return alert('Please provide email and message (demo).');
+  alert('Message sent (demo). We would forward to your email in a real site.');
+}
+
+function subscribeDemo(){
+  const e=document.getElementById('subEmail').value;
+  if(!e) return alert('Enter email to subscribe (demo).');
+  const subs = JSON.parse(localStorage.getItem('subscribers')||'[]');
+  subs.push({email:e,time:new Date().toISOString()});
+  localStorage.setItem('subscribers',JSON.stringify(subs));
+  alert('Subscribed (demo).');
+}
+
+function exportDemo(){
+  const subs = JSON.parse(localStorage.getItem('subscribers')||'[]');
+  if(!subs.length) return alert('No subscribers to export (demo).');
+  const csv = 'email,time\\n' + subs.map(s=>`${s.email},${s.time}`).join('\\n');
+  const blob = new Blob([csv],{type:'text/csv'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href=url; a.download='subscribers.csv'; a.click();
+  URL.revokeObjectURL(url);
+}
+
+function enrollDemo(){ alert('Enroll (demo). In a real site you would complete purchase or grant access.'); }
+function previewCourse(){ alert('Course preview (demo).'); }
+function toggleSubscribe(){ document.getElementById('subEmail').value = 'demo@fxpulse.example'; alert('Demo subscribe: fill email box on contact panel.'); }
+
+function goTo(id){
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  el.style.transition = 'box-shadow 0.3s ease';
+  el.style.boxShadow = '0 0 20px rgba(0,194,168,0.8)';
+  setTimeout(() => { el.style.boxShadow = ''; }, 1200);
+}
+function signIn(){
+  const email = prompt('Demo sign in — enter email:');
+  if(!email) return;
+  localStorage.setItem('user',email);
+  alert('Signed in as '+email+' (demo).');
+}
+document.getElementById('signinBtn').addEventListener('click', signIn);
+document.getElementById('subscribeMain').addEventListener('click', toggleSubscribe);
+
+// hamburger menu toggle
+document.getElementById('menuToggle').addEventListener('click', ()=>{
+  const nav = document.getElementById('mainNav');
+  nav.classList.toggle('open');
+});
+
+// simple clipboard fallback
+if(!navigator.clipboard){ window.navigator.clipboard = { writeText:t=>Promise.resolve() }; }
+</script>
+</body>
+</html>
